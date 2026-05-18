@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1>Task Manager</h1>
+          <p>Keep your day on track with add, complete, and remove task controls built for accessibility.</p>
+        </div>
+        <div class="header-controls">
+          <button id="dark-mode-toggle" type="button" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">🌙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="task-form-heading">
+          <h2 id="task-form-heading" class="visually-hidden">Add a new task</h2>
+
+          <form id="task-form" class="task-form">
+            <label for="task-input" class="visually-hidden">Task description</label>
+            <input
+              type="text"
+              id="task-input"
+              name="task"
+              placeholder="Enter a new task"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Add Task</button>
+          </form>
+
+          <div class="task-summary" aria-live="polite">
+            <span>Total tasks: <strong id="task-count">0</strong></span>
+            <span>Completed: <strong id="completed-count">0</strong></span>
+          </div>
+
+          <p id="list-status" class="task-status" aria-live="polite">No tasks yet. Add a task to get started.</p>
+
+          <div class="task-filters" role="toolbar" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+
+          <ul id="tasks-list" class="task-list" aria-live="polite" aria-label="Task list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
